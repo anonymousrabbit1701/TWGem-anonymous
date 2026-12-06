@@ -1,0 +1,74 @@
+# NON-ARCHIVAL -- one-hop walks on master, wpn 60. arm flags: --max-walk-len 2 --num-walks-per-node 60
+# conf line: ML-20M: --is-bipartite --num-walks-per-node 30  (verbatim; arm flags follow so they win on a clash)
+# Baseline: experiment_logs/geometries/euclidean/default/<dataset>/seed_1.log
+# RECORD BOTH test@val-checkpoint AND max test.
+# experiment=onehop_wpn60 dataset=ML-20M suite=tgb-seq seed=1
+# code=/path/to/tempest-wt-m7f commit=7fe7a14 tree=clean
+# host=node-a40-10.local job=11885426 gpu=NVIDIA A40
+# started=2026-12-04 04:28:20
+# cmd: /path/to/TWGem/venv/bin/python -u scripts/train_link_property_prediction.py --data-suite tgb-seq --dataset ML-20M --is-bipartite --num-walks-per-node 30 --data-root /path/to/TWGem/datasets --seed 1 --max-walk-len 2 --num-walks-per-node 60 --use-gpu --use-gpu-tempest
+=== tempest-embedding training ===
+dataset: ML-20M
+device:  cuda
+seed:    1
+loaded (tgb-seq) in 11.8s
+  num_nodes:     110,432
+  T_train:       407,424,825
+  neg_pool:      9,646 train destinations (training negatives)
+  train edges:   14,000,091
+  val edges:     364,943
+  test edges:    129,291
+  [tgb-seq] val negatives: 100 uniform per positive over 9,646 full-dataset candidates
+  [tgb-seq] test negatives: shipped test_ns (100 per positive)
+
+=== Config ===
+  num_nodes: 110432
+  T_train: 407424825
+  train_negative_sampler: UniformNegativeSampler(k=10, pool=9,646)
+  d_emb: 128
+  hidden_dim: 32
+  n_layers_pooler: 2
+  num_walks_per_node: 60
+  max_walk_len: 2
+  walk_bias: ExponentialWeight
+  start_bias: ExponentialWeight
+  t2nv_p: 4.0
+  t2nv_q: 0.25
+  lr: 0.001
+  num_epochs: 200
+  early_stop_patience: 10
+  seed: 1
+  use_gpu: True
+  use_gpu_tempest: True
+
+=== Parameter counts ===
+  model.E:           14,135,424
+  head params:            1,377
+  TOTAL trainable:   14,136,801
+
+=== Training ===
+  Ingested full graph into Tempest: 14,494,325 edges (once; per-query cutoff enforces causality)
+epoch 1/200  link=0.8427  lr=1e-03  r_mean=1.124  r_max=2.867  val 0.3759  test 0.3066 (new best)  train_time 1452.6s  val_time 164.9s  test_time 58.5s
+epoch 2/200  link=0.8113  lr=1e-03  r_mean=1.183  r_max=3.486  val 0.3794  test 0.3072 (new best)  train_time 1325.5s  val_time 165.4s  test_time 58.7s
+epoch 3/200  link=0.7965  lr=1e-03  r_mean=1.240  r_max=3.863  val 0.3798  test 0.3033 (new best)  train_time 1327.6s  val_time 164.6s  test_time 58.4s
+epoch 4/200  link=0.7873  lr=1e-03  r_mean=1.294  r_max=4.549  val 0.3781  patience 1/10  train_time 1320.0s  val_time 164.9s
+epoch 5/200  link=0.7807  lr=1e-03  r_mean=1.347  r_max=5.243  val 0.3760  patience 2/10  train_time 1322.6s  val_time 167.3s
+epoch 6/200  link=0.7752  lr=1e-03  r_mean=1.401  r_max=5.762  val 0.3738  patience 3/10  train_time 1341.9s  val_time 170.3s
+epoch 7/200  link=0.7703  lr=1e-03  r_mean=1.455  r_max=5.673  val 0.3712  patience 4/10  train_time 1342.2s  val_time 170.2s
+epoch 8/200  link=0.7663  lr=1e-03  r_mean=1.511  r_max=6.075  val 0.3702  patience 5/10  train_time 1338.6s  val_time 170.3s
+epoch 9/200  link=0.7628  lr=1e-03  r_mean=1.567  r_max=6.184  val 0.3686  patience 6/10  train_time 1358.3s  val_time 174.1s
+epoch 10/200  link=0.7597  lr=1e-03  r_mean=1.622  r_max=6.417  val 0.3682  patience 7/10  train_time 1363.4s  val_time 170.3s
+epoch 11/200  link=0.7564  lr=1e-03  r_mean=1.678  r_max=6.554  val 0.3669  patience 8/10  train_time 1345.5s  val_time 170.9s
+epoch 12/200  link=0.7535  lr=1e-03  r_mean=1.733  r_max=6.540  val 0.3660  patience 9/10  train_time 1348.6s  val_time 170.7s
+epoch 13/200  link=0.7508  lr=1e-03  r_mean=1.787  r_max=6.550  val 0.3642  patience 10/10  train_time 1347.2s  val_time 171.7s
+  restored best weights from epoch 3 (val 0.3798, test 0.3033)
+  peak_mem 18.15GB
+
+=== Final results ===
+  dataset:           ML-20M
+  seed:              1
+  best_epoch:        3
+  epochs_run:        13
+  best_val_mrr:      0.3798
+  best_test_mrr:     0.3033
+# rc=0 finished=2026-12-04 10:00:52
