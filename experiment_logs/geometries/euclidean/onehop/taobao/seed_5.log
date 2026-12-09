@@ -1,0 +1,234 @@
+# NON-ARCHIVAL -- one-hop walks on master, wpn 60. arm flags: --max-walk-len 2 --num-walks-per-node 60
+# conf line: Taobao: --is-bipartite --k-train 5  (verbatim; arm flags follow so they win on a clash)
+# Baseline: experiment_logs/geometries/euclidean/default/taobao/seed_5.log
+# RECORD BOTH test@val-checkpoint AND max test.
+# experiment=onehop_wpn60 dataset=Taobao suite=tgb-seq seed=5
+# code=/path/to/tempest-wt-m7f commit=7fe7a14 tree=clean
+# host=node-rtx-00.local job=11921697 gpu=NVIDIA RTX PRO 6000 Blackwell Server Edition
+# started=2026-12-06 22:10:52
+# cmd: /path/to/TWGem/venv/bin/python -u scripts/train_link_property_prediction.py --data-suite tgb-seq --dataset Taobao --is-bipartite --k-train 5 --data-root /path/to/TWGem/datasets --seed 5 --max-walk-len 2 --num-walks-per-node 60 --use-gpu --use-gpu-tempest
+=== tempest-embedding training ===
+dataset: Taobao
+device:  cuda
+seed:    5
+loaded (tgb-seq) in 24.4s
+  num_nodes:     1,623,634
+  T_train:       105,705
+  neg_pool:      863,016 train destinations (training negatives)
+  train edges:   13,981,096
+  val edges:     2,466,625
+  test edges:    2,406,071
+  [tgb-seq] val negatives: 100 uniform per positive over 863,016 full-dataset candidates
+  [tgb-seq] test negatives: shipped test_ns (100 per positive)
+
+=== Config ===
+  num_nodes: 1623634
+  T_train: 105705
+  train_negative_sampler: UniformNegativeSampler(k=5, pool=863,016)
+  d_emb: 128
+  hidden_dim: 32
+  n_layers_pooler: 2
+  num_walks_per_node: 60
+  max_walk_len: 2
+  walk_bias: ExponentialWeight
+  start_bias: ExponentialWeight
+  t2nv_p: 4.0
+  t2nv_q: 0.25
+  lr: 0.001
+  num_epochs: 200
+  early_stop_patience: 10
+  seed: 5
+  use_gpu: True
+  use_gpu_tempest: True
+
+=== Parameter counts ===
+  model.E:          207,825,280
+  head params:            1,377
+  TOTAL trainable:  207,826,657
+
+=== Training ===
+  Ingested full graph into Tempest: 18,853,792 edges (once; per-query cutoff enforces causality)
+epoch 1/200  link=1.2697  lr=1e-03  r_mean=1.179  r_max=2.424  val 0.3681  test 0.3667 (new best)  train_time 338.6s  val_time 446.5s  test_time 436.1s
+epoch 2/200  link=0.8817  lr=1e-03  r_mean=1.216  r_max=2.334  val 0.3781  test 0.3721 (new best)  train_time 337.8s  val_time 445.4s  test_time 434.3s
+epoch 3/200  link=0.6589  lr=1e-03  r_mean=1.236  r_max=2.411  val 0.3943  test 0.3845 (new best)  train_time 336.8s  val_time 445.1s  test_time 434.7s
+epoch 4/200  link=0.5413  lr=1e-03  r_mean=1.249  r_max=2.380  val 0.4193  test 0.4092 (new best)  train_time 337.4s  val_time 445.4s  test_time 433.7s
+epoch 5/200  link=0.4848  lr=1e-03  r_mean=1.258  r_max=2.412  val 0.4403  test 0.4264 (new best)  train_time 337.9s  val_time 444.8s  test_time 434.5s
+epoch 6/200  link=0.4542  lr=1e-03  r_mean=1.265  r_max=2.405  val 0.4603  test 0.4448 (new best)  train_time 337.6s  val_time 445.7s  test_time 434.3s
+epoch 7/200  link=0.4349  lr=1e-03  r_mean=1.271  r_max=2.406  val 0.4759  test 0.4603 (new best)  train_time 336.7s  val_time 444.1s  test_time 433.9s
+epoch 8/200  link=0.4213  lr=1e-03  r_mean=1.277  r_max=2.394  val 0.4946  test 0.4795 (new best)  train_time 336.8s  val_time 444.5s  test_time 433.6s
+epoch 9/200  link=0.4111  lr=1e-03  r_mean=1.282  r_max=2.398  val 0.5070  test 0.4929 (new best)  train_time 337.3s  val_time 444.2s  test_time 433.1s
+epoch 10/200  link=0.4031  lr=1e-03  r_mean=1.287  r_max=2.436  val 0.5189  test 0.5045 (new best)  train_time 336.4s  val_time 444.5s  test_time 433.1s
+epoch 11/200  link=0.3966  lr=1e-03  r_mean=1.291  r_max=2.447  val 0.5272  test 0.5126 (new best)  train_time 336.9s  val_time 444.5s  test_time 433.5s
+epoch 12/200  link=0.3912  lr=1e-03  r_mean=1.296  r_max=2.455  val 0.5383  test 0.5234 (new best)  train_time 337.7s  val_time 444.9s  test_time 433.6s
+epoch 13/200  link=0.3866  lr=1e-03  r_mean=1.301  r_max=2.451  val 0.5472  test 0.5339 (new best)  train_time 336.7s  val_time 444.3s  test_time 433.6s
+epoch 14/200  link=0.3827  lr=1e-03  r_mean=1.306  r_max=2.443  val 0.5523  test 0.5385 (new best)  train_time 336.8s  val_time 444.2s  test_time 433.4s
+epoch 15/200  link=0.3792  lr=1e-03  r_mean=1.310  r_max=2.492  val 0.5596  test 0.5456 (new best)  train_time 337.1s  val_time 444.0s  test_time 433.1s
+epoch 16/200  link=0.3761  lr=1e-03  r_mean=1.315  r_max=2.499  val 0.5679  test 0.5552 (new best)  train_time 337.8s  val_time 444.3s  test_time 433.0s
+epoch 17/200  link=0.3734  lr=1e-03  r_mean=1.319  r_max=2.489  val 0.5708  test 0.5556 (new best)  train_time 336.9s  val_time 444.6s  test_time 433.0s
+epoch 18/200  link=0.3711  lr=1e-03  r_mean=1.324  r_max=2.513  val 0.5761  test 0.5624 (new best)  train_time 337.2s  val_time 444.0s  test_time 433.2s
+epoch 19/200  link=0.3688  lr=1e-03  r_mean=1.329  r_max=2.534  val 0.5789  test 0.5652 (new best)  train_time 337.0s  val_time 444.0s  test_time 433.0s
+epoch 20/200  link=0.3668  lr=1e-03  r_mean=1.333  r_max=2.559  val 0.5846  test 0.5719 (new best)  train_time 337.5s  val_time 444.3s  test_time 433.5s
+epoch 21/200  link=0.3650  lr=1e-03  r_mean=1.338  r_max=2.556  val 0.5899  test 0.5765 (new best)  train_time 337.3s  val_time 444.5s  test_time 433.8s
+epoch 22/200  link=0.3634  lr=1e-03  r_mean=1.342  r_max=2.550  val 0.5920  test 0.5781 (new best)  train_time 337.9s  val_time 444.8s  test_time 433.5s
+epoch 23/200  link=0.3617  lr=1e-03  r_mean=1.347  r_max=2.587  val 0.5961  test 0.5828 (new best)  train_time 337.4s  val_time 444.5s  test_time 433.5s
+epoch 24/200  link=0.3603  lr=1e-03  r_mean=1.352  r_max=2.607  val 0.6000  test 0.5876 (new best)  train_time 336.8s  val_time 444.6s  test_time 433.4s
+epoch 25/200  link=0.3590  lr=1e-03  r_mean=1.356  r_max=2.630  val 0.6032  test 0.5902 (new best)  train_time 335.9s  val_time 444.8s  test_time 434.1s
+epoch 26/200  link=0.3577  lr=1e-03  r_mean=1.361  r_max=2.667  val 0.6073  test 0.5957 (new best)  train_time 336.0s  val_time 445.0s  test_time 434.2s
+epoch 27/200  link=0.3566  lr=1e-03  r_mean=1.366  r_max=2.666  val 0.6092  test 0.5967 (new best)  train_time 336.6s  val_time 444.9s  test_time 433.9s
+epoch 28/200  link=0.3555  lr=1e-03  r_mean=1.371  r_max=2.697  val 0.6120  test 0.6000 (new best)  train_time 336.0s  val_time 444.9s  test_time 434.0s
+epoch 29/200  link=0.3544  lr=1e-03  r_mean=1.376  r_max=2.719  val 0.6121  test 0.5988 (new best)  train_time 336.6s  val_time 444.7s  test_time 434.2s
+epoch 30/200  link=0.3534  lr=1e-03  r_mean=1.380  r_max=2.774  val 0.6157  test 0.6035 (new best)  train_time 336.0s  val_time 445.4s  test_time 433.9s
+epoch 31/200  link=0.3526  lr=1e-03  r_mean=1.385  r_max=2.795  val 0.6184  test 0.6052 (new best)  train_time 336.3s  val_time 444.9s  test_time 434.1s
+epoch 32/200  link=0.3516  lr=1e-03  r_mean=1.390  r_max=2.835  val 0.6217  test 0.6097 (new best)  train_time 336.7s  val_time 445.5s  test_time 434.4s
+epoch 33/200  link=0.3509  lr=1e-03  r_mean=1.395  r_max=2.860  val 0.6233  test 0.6116 (new best)  train_time 336.4s  val_time 444.8s  test_time 434.0s
+epoch 34/200  link=0.3501  lr=1e-03  r_mean=1.400  r_max=2.885  val 0.6253  test 0.6134 (new best)  train_time 337.1s  val_time 445.4s  test_time 434.3s
+epoch 35/200  link=0.3494  lr=1e-03  r_mean=1.405  r_max=2.917  val 0.6253  patience 1/10  train_time 336.7s  val_time 445.2s
+epoch 36/200  link=0.3486  lr=1e-03  r_mean=1.410  r_max=2.949  val 0.6263  test 0.6136 (new best)  train_time 335.8s  val_time 445.3s  test_time 434.7s
+epoch 37/200  link=0.3479  lr=1e-03  r_mean=1.415  r_max=2.949  val 0.6284  test 0.6155 (new best)  train_time 335.9s  val_time 445.4s  test_time 434.4s
+epoch 38/200  link=0.3473  lr=1e-03  r_mean=1.420  r_max=2.971  val 0.6320  test 0.6184 (new best)  train_time 336.0s  val_time 445.5s  test_time 434.7s
+epoch 39/200  link=0.3467  lr=1e-03  r_mean=1.425  r_max=2.998  val 0.6346  test 0.6222 (new best)  train_time 336.7s  val_time 445.5s  test_time 434.6s
+epoch 40/200  link=0.3461  lr=1e-03  r_mean=1.430  r_max=3.007  val 0.6371  test 0.6248 (new best)  train_time 336.3s  val_time 445.4s  test_time 434.4s
+epoch 41/200  link=0.3455  lr=1e-03  r_mean=1.435  r_max=3.050  val 0.6379  test 0.6268 (new best)  train_time 336.4s  val_time 445.5s  test_time 434.3s
+epoch 42/200  link=0.3450  lr=1e-03  r_mean=1.440  r_max=3.076  val 0.6380  test 0.6255 (new best)  train_time 335.9s  val_time 445.1s  test_time 434.6s
+epoch 43/200  link=0.3445  lr=1e-03  r_mean=1.445  r_max=3.138  val 0.6405  test 0.6282 (new best)  train_time 335.2s  val_time 445.4s  test_time 434.2s
+epoch 44/200  link=0.3440  lr=1e-03  r_mean=1.450  r_max=3.137  val 0.6416  test 0.6298 (new best)  train_time 336.0s  val_time 444.9s  test_time 434.3s
+epoch 45/200  link=0.3435  lr=1e-03  r_mean=1.455  r_max=3.164  val 0.6400  patience 1/10  train_time 337.6s  val_time 445.4s
+epoch 46/200  link=0.3430  lr=1e-03  r_mean=1.460  r_max=3.188  val 0.6412  patience 2/10  train_time 336.1s  val_time 445.2s
+epoch 47/200  link=0.3426  lr=1e-03  r_mean=1.465  r_max=3.211  val 0.6474  test 0.6362 (new best)  train_time 336.2s  val_time 445.3s  test_time 434.0s
+epoch 48/200  link=0.3421  lr=1e-03  r_mean=1.470  r_max=3.232  val 0.6456  patience 1/10  train_time 336.5s  val_time 445.3s
+epoch 49/200  link=0.3417  lr=1e-03  r_mean=1.475  r_max=3.237  val 0.6481  test 0.6358 (new best)  train_time 336.3s  val_time 445.1s  test_time 434.5s
+epoch 50/200  link=0.3413  lr=1e-03  r_mean=1.481  r_max=3.269  val 0.6523  test 0.6407 (new best)  train_time 335.6s  val_time 445.5s  test_time 434.3s
+epoch 51/200  link=0.3410  lr=1e-03  r_mean=1.486  r_max=3.314  val 0.6498  patience 1/10  train_time 336.0s  val_time 445.1s
+epoch 52/200  link=0.3406  lr=1e-03  r_mean=1.491  r_max=3.352  val 0.6534  test 0.6404 (new best)  train_time 335.6s  val_time 445.2s  test_time 434.6s
+epoch 53/200  link=0.3402  lr=1e-03  r_mean=1.496  r_max=3.372  val 0.6538  test 0.6406 (new best)  train_time 335.9s  val_time 445.4s  test_time 433.8s
+epoch 54/200  link=0.3398  lr=1e-03  r_mean=1.501  r_max=3.409  val 0.6530  patience 1/10  train_time 335.2s  val_time 444.7s
+epoch 55/200  link=0.3395  lr=1e-03  r_mean=1.506  r_max=3.420  val 0.6535  patience 2/10  train_time 335.5s  val_time 444.9s
+epoch 56/200  link=0.3392  lr=1e-03  r_mean=1.512  r_max=3.462  val 0.6541  test 0.6408 (new best)  train_time 335.3s  val_time 444.8s  test_time 434.4s
+epoch 57/200  link=0.3389  lr=1e-03  r_mean=1.517  r_max=3.506  val 0.6559  test 0.6430 (new best)  train_time 336.7s  val_time 445.2s  test_time 434.2s
+epoch 58/200  link=0.3386  lr=1e-03  r_mean=1.522  r_max=3.546  val 0.6560  test 0.6425 (new best)  train_time 336.2s  val_time 444.9s  test_time 434.1s
+epoch 59/200  link=0.3383  lr=1e-03  r_mean=1.527  r_max=3.628  val 0.6575  test 0.6441 (new best)  train_time 335.7s  val_time 445.1s  test_time 434.1s
+epoch 60/200  link=0.3380  lr=1e-03  r_mean=1.532  r_max=3.687  val 0.6599  test 0.6467 (new best)  train_time 336.2s  val_time 444.9s  test_time 434.4s
+epoch 61/200  link=0.3377  lr=1e-03  r_mean=1.537  r_max=3.736  val 0.6619  test 0.6493 (new best)  train_time 336.3s  val_time 445.3s  test_time 434.0s
+epoch 62/200  link=0.3374  lr=1e-03  r_mean=1.543  r_max=3.777  val 0.6631  test 0.6504 (new best)  train_time 336.7s  val_time 444.7s  test_time 433.7s
+epoch 63/200  link=0.3372  lr=1e-03  r_mean=1.548  r_max=3.804  val 0.6637  test 0.6512 (new best)  train_time 336.2s  val_time 444.4s  test_time 433.5s
+epoch 64/200  link=0.3369  lr=1e-03  r_mean=1.553  r_max=3.819  val 0.6636  patience 1/10  train_time 335.8s  val_time 443.9s
+epoch 65/200  link=0.3366  lr=1e-03  r_mean=1.558  r_max=3.835  val 0.6664  test 0.6542 (new best)  train_time 335.9s  val_time 443.6s  test_time 433.4s
+epoch 66/200  link=0.3363  lr=1e-03  r_mean=1.563  r_max=3.789  val 0.6666  test 0.6539 (new best)  train_time 336.8s  val_time 444.2s  test_time 433.3s
+epoch 67/200  link=0.3361  lr=1e-03  r_mean=1.568  r_max=3.819  val 0.6679  test 0.6556 (new best)  train_time 336.0s  val_time 443.9s  test_time 433.3s
+epoch 68/200  link=0.3359  lr=1e-03  r_mean=1.574  r_max=3.832  val 0.6692  test 0.6564 (new best)  train_time 336.4s  val_time 444.1s  test_time 433.3s
+epoch 69/200  link=0.3357  lr=1e-03  r_mean=1.579  r_max=3.865  val 0.6688  patience 1/10  train_time 336.6s  val_time 443.9s
+epoch 70/200  link=0.3354  lr=1e-03  r_mean=1.584  r_max=3.866  val 0.6677  patience 2/10  train_time 335.7s  val_time 444.4s
+epoch 71/200  link=0.3352  lr=1e-03  r_mean=1.589  r_max=3.842  val 0.6697  test 0.6569 (new best)  train_time 336.3s  val_time 444.3s  test_time 433.8s
+epoch 72/200  link=0.3350  lr=1e-03  r_mean=1.594  r_max=3.864  val 0.6739  test 0.6613 (new best)  train_time 336.3s  val_time 444.9s  test_time 433.7s
+epoch 73/200  link=0.3348  lr=1e-03  r_mean=1.599  r_max=3.924  val 0.6727  patience 1/10  train_time 336.6s  val_time 444.8s
+epoch 74/200  link=0.3346  lr=1e-03  r_mean=1.604  r_max=3.911  val 0.6722  patience 2/10  train_time 335.6s  val_time 444.8s
+epoch 75/200  link=0.3344  lr=1e-03  r_mean=1.609  r_max=3.945  val 0.6739  test 0.6614 (new best)  train_time 336.3s  val_time 444.4s  test_time 433.7s
+epoch 76/200  link=0.3342  lr=1e-03  r_mean=1.614  r_max=3.927  val 0.6778  test 0.6656 (new best)  train_time 336.1s  val_time 444.7s  test_time 433.6s
+epoch 77/200  link=0.3340  lr=1e-03  r_mean=1.619  r_max=3.928  val 0.6773  patience 1/10  train_time 336.3s  val_time 444.3s
+epoch 78/200  link=0.3338  lr=1e-03  r_mean=1.624  r_max=3.860  val 0.6791  test 0.6668 (new best)  train_time 336.5s  val_time 444.0s  test_time 433.6s
+epoch 79/200  link=0.3336  lr=1e-03  r_mean=1.629  r_max=3.840  val 0.6793  test 0.6665 (new best)  train_time 336.3s  val_time 444.4s  test_time 433.3s
+epoch 80/200  link=0.3334  lr=1e-03  r_mean=1.634  r_max=3.857  val 0.6784  patience 1/10  train_time 336.2s  val_time 444.3s
+epoch 81/200  link=0.3332  lr=1e-03  r_mean=1.639  r_max=3.828  val 0.6778  patience 2/10  train_time 336.1s  val_time 444.4s
+epoch 82/200  link=0.3331  lr=1e-03  r_mean=1.644  r_max=3.797  val 0.6789  patience 3/10  train_time 336.3s  val_time 444.6s
+epoch 83/200  link=0.3329  lr=1e-03  r_mean=1.649  r_max=3.725  val 0.6831  test 0.6708 (new best)  train_time 336.0s  val_time 445.2s  test_time 434.3s
+epoch 84/200  link=0.3327  lr=1e-03  r_mean=1.654  r_max=3.773  val 0.6810  patience 1/10  train_time 336.3s  val_time 444.7s
+epoch 85/200  link=0.3325  lr=1e-03  r_mean=1.659  r_max=3.758  val 0.6852  test 0.6731 (new best)  train_time 336.9s  val_time 445.1s  test_time 433.8s
+epoch 86/200  link=0.3324  lr=1e-03  r_mean=1.664  r_max=3.776  val 0.6845  patience 1/10  train_time 336.0s  val_time 444.9s
+epoch 87/200  link=0.3322  lr=1e-03  r_mean=1.669  r_max=3.812  val 0.6838  patience 2/10  train_time 336.9s  val_time 444.7s
+epoch 88/200  link=0.3321  lr=1e-03  r_mean=1.674  r_max=3.782  val 0.6880  test 0.6759 (new best)  train_time 336.7s  val_time 444.9s  test_time 434.1s
+epoch 89/200  link=0.3319  lr=1e-03  r_mean=1.679  r_max=3.784  val 0.6854  patience 1/10  train_time 335.7s  val_time 445.0s
+epoch 90/200  link=0.3318  lr=1e-03  r_mean=1.684  r_max=3.799  val 0.6898  test 0.6777 (new best)  train_time 336.9s  val_time 445.1s  test_time 434.0s
+epoch 91/200  link=0.3316  lr=1e-03  r_mean=1.688  r_max=3.763  val 0.6907  test 0.6786 (new best)  train_time 336.1s  val_time 444.9s  test_time 432.7s
+epoch 92/200  link=0.3314  lr=1e-03  r_mean=1.693  r_max=3.837  val 0.6884  patience 1/10  train_time 335.7s  val_time 444.9s
+epoch 93/200  link=0.3313  lr=1e-03  r_mean=1.698  r_max=3.767  val 0.6889  patience 2/10  train_time 335.5s  val_time 444.9s
+epoch 94/200  link=0.3312  lr=1e-03  r_mean=1.703  r_max=3.779  val 0.6887  patience 3/10  train_time 336.1s  val_time 445.1s
+epoch 95/200  link=0.3310  lr=1e-03  r_mean=1.707  r_max=3.749  val 0.6909  test 0.6772 (new best)  train_time 335.6s  val_time 443.7s  test_time 432.9s
+epoch 96/200  link=0.3309  lr=1e-03  r_mean=1.712  r_max=3.731  val 0.6909  test 0.6775 (new best)  train_time 335.8s  val_time 444.6s  test_time 433.7s
+epoch 97/200  link=0.3307  lr=1e-03  r_mean=1.717  r_max=3.690  val 0.6896  patience 1/10  train_time 336.2s  val_time 445.1s
+epoch 98/200  link=0.3306  lr=1e-03  r_mean=1.722  r_max=3.735  val 0.6918  test 0.6784 (new best)  train_time 336.1s  val_time 445.0s  test_time 434.0s
+epoch 99/200  link=0.3304  lr=1e-03  r_mean=1.726  r_max=3.766  val 0.6905  patience 1/10  train_time 336.1s  val_time 444.8s
+epoch 100/200  link=0.3303  lr=1e-03  r_mean=1.731  r_max=3.677  val 0.6943  test 0.6799 (new best)  train_time 336.6s  val_time 444.9s  test_time 434.3s
+epoch 101/200  link=0.3302  lr=1e-03  r_mean=1.735  r_max=3.699  val 0.6950  test 0.6806 (new best)  train_time 336.7s  val_time 444.8s  test_time 434.6s
+epoch 102/200  link=0.3300  lr=1e-03  r_mean=1.740  r_max=3.711  val 0.6963  test 0.6826 (new best)  train_time 336.7s  val_time 446.4s  test_time 433.2s
+epoch 103/200  link=0.3300  lr=1e-03  r_mean=1.745  r_max=3.670  val 0.6945  patience 1/10  train_time 336.9s  val_time 444.0s
+epoch 104/200  link=0.3298  lr=1e-03  r_mean=1.749  r_max=3.662  val 0.6943  patience 2/10  train_time 337.0s  val_time 445.4s
+epoch 105/200  link=0.3297  lr=1e-03  r_mean=1.754  r_max=3.638  val 0.6958  patience 3/10  train_time 336.7s  val_time 448.0s
+epoch 106/200  link=0.3296  lr=1e-03  r_mean=1.758  r_max=3.679  val 0.6930  patience 4/10  train_time 336.5s  val_time 449.3s
+epoch 107/200  link=0.3295  lr=1e-03  r_mean=1.763  r_max=3.655  val 0.6969  test 0.6822 (new best)  train_time 336.5s  val_time 449.7s  test_time 441.5s
+epoch 108/200  link=0.3293  lr=1e-03  r_mean=1.767  r_max=3.669  val 0.6981  test 0.6829 (new best)  train_time 336.2s  val_time 453.2s  test_time 443.0s
+epoch 109/200  link=0.3292  lr=1e-03  r_mean=1.772  r_max=3.700  val 0.6971  patience 1/10  train_time 336.9s  val_time 453.9s
+epoch 110/200  link=0.3291  lr=1e-03  r_mean=1.776  r_max=3.696  val 0.6987  test 0.6833 (new best)  train_time 336.5s  val_time 454.5s  test_time 443.8s
+epoch 111/200  link=0.3290  lr=1e-03  r_mean=1.781  r_max=3.680  val 0.6981  patience 1/10  train_time 336.5s  val_time 446.5s
+epoch 112/200  link=0.3289  lr=1e-03  r_mean=1.785  r_max=3.732  val 0.6993  test 0.6837 (new best)  train_time 337.0s  val_time 442.8s  test_time 434.8s
+epoch 113/200  link=0.3288  lr=1e-03  r_mean=1.790  r_max=3.686  val 0.6993  patience 1/10  train_time 336.7s  val_time 445.5s
+epoch 114/200  link=0.3287  lr=1e-03  r_mean=1.794  r_max=3.667  val 0.6969  patience 2/10  train_time 336.5s  val_time 445.8s
+epoch 115/200  link=0.3286  lr=1e-03  r_mean=1.798  r_max=3.675  val 0.6971  patience 3/10  train_time 337.5s  val_time 445.7s
+epoch 116/200  link=0.3284  lr=1e-03  r_mean=1.803  r_max=3.671  val 0.6997  test 0.6834 (new best)  train_time 337.0s  val_time 445.5s  test_time 434.6s
+epoch 117/200  link=0.3284  lr=1e-03  r_mean=1.807  r_max=3.630  val 0.6989  patience 1/10  train_time 336.7s  val_time 445.8s
+epoch 118/200  link=0.3283  lr=1e-03  r_mean=1.811  r_max=3.692  val 0.7002  test 0.6838 (new best)  train_time 337.4s  val_time 445.5s  test_time 434.7s
+epoch 119/200  link=0.3282  lr=1e-03  r_mean=1.816  r_max=3.692  val 0.7021  test 0.6857 (new best)  train_time 336.5s  val_time 445.7s  test_time 434.7s
+epoch 120/200  link=0.3281  lr=1e-03  r_mean=1.820  r_max=3.642  val 0.7031  test 0.6869 (new best)  train_time 335.7s  val_time 445.5s  test_time 434.8s
+epoch 121/200  link=0.3280  lr=1e-03  r_mean=1.824  r_max=3.645  val 0.7036  test 0.6876 (new best)  train_time 336.2s  val_time 445.6s  test_time 434.6s
+epoch 122/200  link=0.3279  lr=1e-03  r_mean=1.829  r_max=3.623  val 0.7017  patience 1/10  train_time 336.3s  val_time 445.5s
+epoch 123/200  link=0.3278  lr=1e-03  r_mean=1.833  r_max=3.633  val 0.6995  patience 2/10  train_time 336.5s  val_time 445.3s
+epoch 124/200  link=0.3277  lr=1e-03  r_mean=1.837  r_max=3.632  val 0.7034  patience 3/10  train_time 338.0s  val_time 445.5s
+epoch 125/200  link=0.3276  lr=1e-03  r_mean=1.841  r_max=3.671  val 0.7031  patience 4/10  train_time 336.5s  val_time 445.8s
+epoch 126/200  link=0.3275  lr=1e-03  r_mean=1.846  r_max=3.668  val 0.7036  patience 5/10  train_time 336.7s  val_time 445.5s
+epoch 127/200  link=0.3274  lr=1e-03  r_mean=1.850  r_max=3.643  val 0.7048  test 0.6878 (new best)  train_time 335.9s  val_time 445.5s  test_time 434.7s
+epoch 128/200  link=0.3273  lr=1e-03  r_mean=1.854  r_max=3.656  val 0.7045  patience 1/10  train_time 336.6s  val_time 445.9s
+epoch 129/200  link=0.3273  lr=1e-03  r_mean=1.858  r_max=3.654  val 0.6993  patience 2/10  train_time 337.9s  val_time 446.2s
+epoch 130/200  link=0.3272  lr=1e-03  r_mean=1.863  r_max=3.645  val 0.7042  patience 3/10  train_time 338.1s  val_time 446.0s
+epoch 131/200  link=0.3271  lr=1e-03  r_mean=1.867  r_max=3.611  val 0.7055  test 0.6885 (new best)  train_time 336.8s  val_time 445.6s  test_time 433.6s
+epoch 132/200  link=0.3270  lr=1e-03  r_mean=1.871  r_max=3.640  val 0.7050  patience 1/10  train_time 336.0s  val_time 444.6s
+epoch 133/200  link=0.3269  lr=1e-03  r_mean=1.875  r_max=3.628  val 0.7053  patience 2/10  train_time 336.5s  val_time 444.7s
+epoch 134/200  link=0.3268  lr=1e-03  r_mean=1.879  r_max=3.619  val 0.7067  test 0.6895 (new best)  train_time 335.8s  val_time 444.4s  test_time 433.9s
+epoch 135/200  link=0.3268  lr=1e-03  r_mean=1.883  r_max=3.643  val 0.7048  patience 1/10  train_time 336.0s  val_time 444.8s
+epoch 136/200  link=0.3267  lr=1e-03  r_mean=1.887  r_max=3.605  val 0.7062  patience 2/10  train_time 336.5s  val_time 444.9s
+epoch 137/200  link=0.3266  lr=1e-03  r_mean=1.892  r_max=3.609  val 0.7056  patience 3/10  train_time 336.4s  val_time 445.0s
+epoch 138/200  link=0.3265  lr=1e-03  r_mean=1.896  r_max=3.621  val 0.7049  patience 4/10  train_time 336.6s  val_time 444.9s
+epoch 139/200  link=0.3264  lr=1e-03  r_mean=1.900  r_max=3.628  val 0.7056  patience 5/10  train_time 336.5s  val_time 444.7s
+epoch 140/200  link=0.3264  lr=1e-03  r_mean=1.904  r_max=3.656  val 0.7082  test 0.6909 (new best)  train_time 336.9s  val_time 444.6s  test_time 433.8s
+epoch 141/200  link=0.3263  lr=1e-03  r_mean=1.908  r_max=3.627  val 0.7065  patience 1/10  train_time 336.4s  val_time 444.7s
+epoch 142/200  link=0.3262  lr=1e-03  r_mean=1.912  r_max=3.617  val 0.7053  patience 2/10  train_time 336.4s  val_time 444.4s
+epoch 143/200  link=0.3262  lr=1e-03  r_mean=1.916  r_max=3.633  val 0.7050  patience 3/10  train_time 336.8s  val_time 444.7s
+epoch 144/200  link=0.3261  lr=1e-03  r_mean=1.920  r_max=3.660  val 0.7038  patience 4/10  train_time 336.8s  val_time 444.8s
+epoch 145/200  link=0.3260  lr=1e-03  r_mean=1.924  r_max=3.634  val 0.7063  patience 5/10  train_time 337.0s  val_time 444.6s
+epoch 146/200  link=0.3259  lr=1e-03  r_mean=1.928  r_max=3.701  val 0.7084  test 0.6907 (new best)  train_time 337.1s  val_time 444.6s  test_time 433.8s
+epoch 147/200  link=0.3259  lr=1e-03  r_mean=1.932  r_max=3.709  val 0.7064  patience 1/10  train_time 336.6s  val_time 444.7s
+epoch 148/200  link=0.3258  lr=1e-03  r_mean=1.936  r_max=3.692  val 0.7086  test 0.6903 (new best)  train_time 336.6s  val_time 444.7s  test_time 433.7s
+epoch 149/200  link=0.3257  lr=1e-03  r_mean=1.940  r_max=3.538  val 0.7068  patience 1/10  train_time 336.3s  val_time 444.3s
+epoch 150/200  link=0.3257  lr=1e-03  r_mean=1.944  r_max=3.549  val 0.7107  test 0.6932 (new best)  train_time 336.6s  val_time 444.8s  test_time 433.8s
+epoch 151/200  link=0.3256  lr=1e-03  r_mean=1.948  r_max=3.577  val 0.7085  patience 1/10  train_time 336.0s  val_time 445.0s
+epoch 152/200  link=0.3255  lr=1e-03  r_mean=1.952  r_max=3.573  val 0.7067  patience 2/10  train_time 335.8s  val_time 445.0s
+epoch 153/200  link=0.3255  lr=1e-03  r_mean=1.956  r_max=3.644  val 0.7084  patience 3/10  train_time 336.0s  val_time 444.9s
+epoch 154/200  link=0.3254  lr=1e-03  r_mean=1.960  r_max=3.633  val 0.7098  patience 4/10  train_time 335.8s  val_time 444.7s
+epoch 155/200  link=0.3253  lr=1e-03  r_mean=1.964  r_max=3.683  val 0.7111  test 0.6936 (new best)  train_time 335.7s  val_time 444.7s  test_time 433.4s
+epoch 156/200  link=0.3253  lr=1e-03  r_mean=1.968  r_max=3.682  val 0.7089  patience 1/10  train_time 336.6s  val_time 444.5s
+epoch 157/200  link=0.3252  lr=1e-03  r_mean=1.972  r_max=3.644  val 0.7100  patience 2/10  train_time 337.1s  val_time 444.0s
+epoch 158/200  link=0.3251  lr=1e-03  r_mean=1.976  r_max=3.654  val 0.7109  patience 3/10  train_time 337.5s  val_time 444.1s
+epoch 159/200  link=0.3251  lr=1e-03  r_mean=1.980  r_max=3.687  val 0.7088  patience 4/10  train_time 337.9s  val_time 443.6s
+epoch 160/200  link=0.3250  lr=1e-03  r_mean=1.984  r_max=3.642  val 0.7104  patience 5/10  train_time 337.7s  val_time 443.8s
+epoch 161/200  link=0.3250  lr=1e-03  r_mean=1.988  r_max=3.632  val 0.7094  patience 6/10  train_time 337.4s  val_time 443.9s
+epoch 162/200  link=0.3249  lr=1e-03  r_mean=1.991  r_max=3.641  val 0.7069  patience 7/10  train_time 337.3s  val_time 443.9s
+epoch 163/200  link=0.3249  lr=1e-03  r_mean=1.995  r_max=3.634  val 0.7121  test 0.6943 (new best)  train_time 336.4s  val_time 444.1s  test_time 433.5s
+epoch 164/200  link=0.3248  lr=1e-03  r_mean=1.999  r_max=3.650  val 0.7079  patience 1/10  train_time 336.9s  val_time 444.2s
+epoch 165/200  link=0.3248  lr=1e-03  r_mean=2.003  r_max=3.627  val 0.7099  patience 2/10  train_time 336.5s  val_time 444.3s
+epoch 166/200  link=0.3247  lr=1e-03  r_mean=2.007  r_max=3.649  val 0.7085  patience 3/10  train_time 336.7s  val_time 444.7s
+epoch 167/200  link=0.3246  lr=1e-03  r_mean=2.011  r_max=3.665  val 0.7116  patience 4/10  train_time 336.0s  val_time 444.5s
+epoch 168/200  link=0.3246  lr=1e-03  r_mean=2.015  r_max=3.657  val 0.7095  patience 5/10  train_time 336.7s  val_time 444.5s
+epoch 169/200  link=0.3246  lr=1e-03  r_mean=2.019  r_max=3.703  val 0.7109  patience 6/10  train_time 336.5s  val_time 444.0s
+epoch 170/200  link=0.3245  lr=1e-03  r_mean=2.022  r_max=3.694  val 0.7101  patience 7/10  train_time 336.9s  val_time 443.9s
+epoch 171/200  link=0.3244  lr=1e-03  r_mean=2.026  r_max=3.662  val 0.7081  patience 8/10  train_time 336.9s  val_time 444.4s
+epoch 172/200  link=0.3244  lr=1e-03  r_mean=2.030  r_max=3.674  val 0.7105  patience 9/10  train_time 337.4s  val_time 444.3s
+epoch 173/200  link=0.3243  lr=1e-03  r_mean=2.034  r_max=3.673  val 0.7113  patience 10/10  train_time 337.4s  val_time 444.2s
+  restored best weights from epoch 163 (val 0.7121, test 0.6943)
+  peak_mem 20.29GB
+
+=== Final results ===
+  dataset:           Taobao
+  seed:              5
+  best_epoch:        163
+  epochs_run:        173
+  best_val_mrr:      0.7121
+  best_test_mrr:     0.6943
+# rc=0 finished=2026-12-08 23:13:22
